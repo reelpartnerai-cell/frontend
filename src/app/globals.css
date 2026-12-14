@@ -1,0 +1,237 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --brand-navy: #060322;
+  --brand-blue: #2455ff;
+  --brand-cyan: #23c8ff;
+  --brand-violet: #8545ff;
+  --brand-purple: #b34fff;
+  --brand-magenta: #f653ff;
+  --brand-white: #ffffff;
+  --brand-lavender: #c4bfe0;
+
+  /* Light theme */
+  --background: #f7f6ff;
+  --foreground: #0b0630;
+  --card: #ffffff;
+  --card-foreground: #0b0630;
+  --popover: #ffffff;
+  --popover-foreground: #0b0630;
+  --primary: #7a3df0;
+  --primary-foreground: #ffffff;
+  --secondary: #eeebff;
+  --secondary-foreground: #0b0630;
+  --muted: #f0edff;
+  --muted-foreground: #54507a;
+  --accent: #e8e4ff;
+  --accent-foreground: #0b0630;
+  --destructive: #d9304f;
+  --success: #0f9d6b;
+  --warning: #b7791f;
+  --border: #dcd7f5;
+  --input: #cbc4ee;
+  --ring: #2455ff;
+  --radius: 0.75rem;
+  --cyan-text: #0a7fa8;
+  --v200: #5a26c2; --v300: #6e32e6; --v400: #7a3df0;
+  --body-bg:
+    radial-gradient(60rem 30rem at 50% -10%, rgb(133 69 255 / 0.14), transparent 60%),
+    radial-gradient(40rem 25rem at 100% 10%, rgb(36 85 255 / 0.08), transparent 60%),
+    linear-gradient(135deg, #ffffff, #f4f1ff, #eaf0ff);
+  --text-gradient: linear-gradient(135deg, #2455ff, #8545ff, #d23ee0);
+}
+
+.dark {
+  /* ReelPartner.ai official brand palette (locked) */
+
+  --background: #060322;
+  --foreground: #ffffff;
+  --card: #0d0838;
+  --card-foreground: #ffffff;
+  --popover: #100a40;
+  --popover-foreground: #ffffff;
+  --primary: #8545ff;
+  --primary-foreground: #ffffff;
+  --secondary: #160e4a;
+  --secondary-foreground: #ffffff;
+  --muted: #0f0a3a;
+  --muted-foreground: #c4bfe0;
+  --accent: #1c1259;
+  --accent-foreground: #ffffff;
+  --destructive: #ff5a76;
+  --success: #34d399;
+  --warning: #fbbf24;
+  --border: #2a2068;
+  --input: #35297d;
+  --ring: #23c8ff;
+  --cyan-text: #23c8ff;
+  --v200: #d6c2ff; --v300: #bf9bff; --v400: #a06dff;
+  --body-bg:
+    radial-gradient(60rem 30rem at 50% -10%, rgb(133 69 255 / 0.22), transparent 60%),
+    radial-gradient(40rem 25rem at 100% 10%, rgb(36 85 255 / 0.12), transparent 60%),
+    linear-gradient(135deg, #060322, #100838, #1a0b45);
+  --text-gradient: linear-gradient(135deg, #23c8ff, #2455ff, #8545ff, #f653ff);
+}
+
+@theme inline {
+  --color-brand-navy: var(--brand-navy);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-cyan: var(--brand-cyan);
+  --color-brand-violet: var(--brand-violet);
+  --color-brand-purple: var(--brand-purple);
+  --color-brand-magenta: var(--brand-magenta);
+  --color-brand-lavender: var(--brand-lavender);
+  --color-brand-cyan-dark: var(--cyan-text);
+  /* Remap legacy palette utilities onto the brand colours */
+  --color-violet-50: #f4efff; --color-violet-100: #e9deff; --color-violet-200: var(--v200); --color-violet-300: var(--v300);
+  --color-violet-400: var(--v400); --color-violet-500: #8545ff; --color-violet-600: #6e32e6; --color-violet-700: #5a26c2;
+  --color-violet-800: #431b93; --color-violet-900: #2d1264; --color-violet-950: #1a0b45;
+  --color-fuchsia-300: #f9a6ff; --color-fuchsia-400: #f87bff; --color-fuchsia-500: #f653ff; --color-fuchsia-600: #d63ee6;
+  --color-fuchsia-700: #b34fff; --color-fuchsia-800: #7a2090; --color-fuchsia-900: #4d1160;
+  --color-indigo-500: #2455ff; --color-indigo-600: #1f47d6; --color-indigo-700: #1a3fc2; --color-indigo-800: #152f94; --color-indigo-900: #0e2066;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sora), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+        scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background-image: var(--body-bg);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  h1 {
+    font-weight: 800;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+  ::selection {
+    background: rgb(179 79 255 / 0.4);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility text-gradient {
+  background-image: var(--text-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-brand-gradient {
+  background-image: linear-gradient(135deg, #2455ff, #8545ff, #b34fff);
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50% { transform: translateY(-10px) rotate(var(--r, 0deg)); }
+}
+.animate-float { animation: float 6s ease-in-out infinite; }
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+@keyframes marquee-rev { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+.animate-marquee { animation: marquee 40s linear infinite; }
+.animate-marquee-rev { animation: marquee-rev 46s linear infinite; }
+.marquee-mask { mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.marquee-mask:hover .animate-marquee, .marquee-mask:hover .animate-marquee-rev { animation-play-state: paused; }
+
+/* ---------- Premium form surfaces ---------- */
+.form-panel {
+  position: relative;
+  border-radius: 1.5rem;
+  background: color-mix(in oklab, var(--card) 72%, transparent);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 40px 90px -40px rgb(133 69 255 / 0.45), inset 0 1px 0 0 rgb(255 255 255 / 0.06);
+}
+.form-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgb(35 200 255 / 0.55), rgb(133 69 255 / 0.4) 45%, rgb(246 83 255 / 0.5));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+.rp-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 0.4rem;
+  border: 1.5px solid var(--input);
+  background-color: color-mix(in oklab, var(--background) 55%, transparent);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.rp-checkbox:hover { border-color: var(--primary); }
+.rp-checkbox:checked {
+  border-color: transparent;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E"), linear-gradient(135deg, #2455ff, #8545ff, #b34fff);
+  box-shadow: 0 4px 14px -4px rgb(133 69 255 / 0.7);
+}
+.rp-checkbox:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
