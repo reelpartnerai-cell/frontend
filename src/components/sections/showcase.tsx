@@ -1,5 +1,5 @@
-import { Captions, Clapperboard, Mic2, Music2, Radar, Send, Sparkles, Target, Users } from 'lucide-react';
-import { PhoneVideo } from '@/components/ui/phone-video';
+import { Captions, Clapperboard, Mic2, Music2, Lightbulb, Radar, Scissors, Send, Smile, Sparkles, Tag, Target, Users } from 'lucide-react';
+import { PhoneScreen } from '@/components/ui/phone-screen';
 import { Reveal, SectionHeading } from '@/components/ui/reveal';
 import { cn } from '@/lib/utils';
 
@@ -129,20 +129,22 @@ export function Research() {
 
 /* ---------- Example phone cards (real reels) ---------- */
 const examples = [
-  { src: '/videos/feed-1.mp4', handle: 'reelpartner.ai', title: 'Product spotlight', tag: 'Hook-first showcase', caption: 'Made for the feed: hook, proof, call to action.' },
-  { src: '/videos/feed-2.mp4', handle: 'reelpartner.ai', title: 'Brand story', tag: 'Scroll-stopping story', caption: 'Short, vertical and ready to post everywhere.' },
+  { icon: Scissors, tone: 'from-brand-blue via-brand-violet to-brand-purple', steps: ['Hook', 'Proof', 'Call to action'], handle: 'reelpartner.ai', title: 'Product spotlight', tag: 'Hook-first showcase', caption: 'Made for the feed: hook, proof, call to action.' },
+  { icon: Smile, tone: 'from-brand-cyan via-brand-blue to-brand-violet', steps: ['Hook', 'Story', 'Call to action'], handle: 'reelpartner.ai', title: 'Brand story', tag: 'Scroll-stopping story', caption: 'Short, vertical and ready to post everywhere.' },
+  { icon: Tag, tone: 'from-brand-violet via-brand-magenta to-brand-purple', steps: ['Hook', 'Offer', 'Call to action'], handle: 'reelpartner.ai', title: 'Special offer', tag: 'A clear, punchy promo', caption: 'One simple offer, shown fast, with a clear next step.' },
+  { icon: Lightbulb, tone: 'from-brand-magenta via-brand-purple to-brand-blue', steps: ['Hook', 'Tip', 'Call to action'], handle: 'reelpartner.ai', title: 'Quick tip', tag: 'Useful, easy to share', caption: 'One helpful tip, explained simply and ready to post.' },
 ];
 
 export function Examples() {
   return (
     <section id="examples" className="py-20">
       <div className="container-page">
-        <SectionHeading eyebrow="Built for the feed" title="Made to look at home in the For You page" description="Short, vertical, captioned and designed to hold attention. Press and hover a phone to pause." />
-        <ul className="mx-auto mt-14 grid max-w-3xl grid-cols-1 justify-items-center gap-12 sm:grid-cols-2">
+        <SectionHeading eyebrow="Built for the feed" title="Made to look at home in the For You page" description="Short, vertical, captioned and designed to hold attention." />
+        <ul className="mx-auto mt-14 grid max-w-6xl grid-cols-1 justify-items-center gap-14 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-4 lg:gap-x-6">
           {examples.map((e, i) => (
-            <Reveal key={e.src} delay={i * 0.1}>
-              <li className="flex flex-col items-center">
-                <PhoneVideo src={e.src} handle={e.handle} caption={e.caption} />
+            <Reveal key={e.title} delay={i * 0.1} className="w-full">
+              <li className="flex w-full flex-col items-center">
+                <PhoneScreen icon={e.icon} tone={e.tone} steps={e.steps} handle={e.handle} caption={e.caption} />
                 <p className="mt-5 text-center text-base font-semibold">{e.title}</p>
                 <p className="text-center text-sm text-muted-foreground">{e.tag}</p>
               </li>
