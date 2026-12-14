@@ -1,4 +1,5 @@
-import { Bookmark, Captions, Clapperboard, Heart, MessageCircle, Mic2, Music2, Radar, Send, Share2, Sparkles, Target, Users } from 'lucide-react';
+import { Captions, Clapperboard, Mic2, Music2, Radar, Send, Sparkles, Target, Users } from 'lucide-react';
+import { PhoneVideo } from '@/components/ui/phone-video';
 import { Reveal, SectionHeading } from '@/components/ui/reveal';
 import { cn } from '@/lib/utils';
 
@@ -126,37 +127,24 @@ export function Research() {
   );
 }
 
-/* ---------- Example phone cards ---------- */
+/* ---------- Example phone cards (real reels) ---------- */
 const examples = [
-  { name: 'Fade & Blade', tag: 'Before / after', g: 'from-brand-blue via-brand-violet to-brand-magenta' },
-  { name: 'Bright Smile Dental', tag: 'Myth buster', g: 'from-brand-cyan via-brand-blue to-brand-violet' },
-  { name: 'Morning Crumb', tag: 'Behind the scenes', g: 'from-brand-violet via-brand-purple to-brand-magenta' },
-  { name: 'Iron Yard Gym', tag: 'Transformation', g: 'from-brand-blue via-brand-purple to-brand-cyan' },
+  { src: '/videos/feed-1.mp4', handle: 'reelpartner.ai', title: 'Product spotlight', tag: 'Hook-first showcase', caption: 'Made for the feed: hook, proof, call to action.' },
+  { src: '/videos/feed-2.mp4', handle: 'reelpartner.ai', title: 'Brand story', tag: 'Scroll-stopping story', caption: 'Short, vertical and ready to post everywhere.' },
 ];
 
 export function Examples() {
   return (
-    <section className="py-20">
+    <section id="examples" className="py-20">
       <div className="container-page">
-        <SectionHeading eyebrow="Built for the feed" title="Made to look at home in the For You page" description="Formats chosen for how people actually watch. Illustrative examples." />
-        <ul className="mt-12 grid grid-cols-2 gap-5 lg:grid-cols-4">
+        <SectionHeading eyebrow="Built for the feed" title="Made to look at home in the For You page" description="Short, vertical, captioned and designed to hold attention. Press and hover a phone to pause." />
+        <ul className="mx-auto mt-14 grid max-w-3xl grid-cols-1 justify-items-center gap-12 sm:grid-cols-2">
           {examples.map((e, i) => (
-            <Reveal key={e.name} delay={i * 0.07}>
-              <li>
-                <div className="relative mx-auto aspect-[9/16] w-full max-w-[220px] overflow-hidden rounded-3xl border-4 border-zinc-800 bg-zinc-950 shadow-xl" aria-hidden>
-                  <div className={cn('absolute inset-0 bg-gradient-to-b opacity-90', e.g)} />
-                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.25),transparent_50%)]" />
-                  <p className="absolute top-3 left-0 right-0 text-center text-[10px] font-medium text-white/80">Following &nbsp;|&nbsp; <b className="text-white">For You</b></p>
-                  <div className="absolute right-2 bottom-16 flex flex-col items-center gap-3 text-white/90">
-                    <Heart className="size-4" /><MessageCircle className="size-4" /><Bookmark className="size-4" /><Share2 className="size-4" />
-                  </div>
-                  <div className="absolute inset-x-3 bottom-3 text-white">
-                    <p className="text-xs font-semibold">@{e.name.toLowerCase().replace(/[^a-z]+/g, '')}</p>
-                    <p className="mt-0.5 text-[10px] text-white/80">Fresh reel for this week #{e.tag.split(' ')[0].toLowerCase()}</p>
-                  </div>
-                </div>
-                <p className="mt-3 text-center text-sm font-medium">{e.name}</p>
-                <p className="text-center text-xs text-muted-foreground">{e.tag}</p>
+            <Reveal key={e.src} delay={i * 0.1}>
+              <li className="flex flex-col items-center">
+                <PhoneVideo src={e.src} handle={e.handle} caption={e.caption} />
+                <p className="mt-5 text-center text-base font-semibold">{e.title}</p>
+                <p className="text-center text-sm text-muted-foreground">{e.tag}</p>
               </li>
             </Reveal>
           ))}
